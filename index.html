@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Reyansh Verma | Official Multi-Site</title>
+    <style>
+        /* --- GLOBAL STYLES --- */
+        html { scroll-behavior: smooth; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            margin: 0; padding: 0;
+            overflow-x: hidden;
+        }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            background: radial-gradient(circle at center, #111, #000);
+        }
+        h1 {
+            font-size: 3.5rem; margin: 0;
+            background: linear-gradient(to right, #00d4ff, #005f73);
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent; text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .subtitle { color: #666; margin: 10px 0 30px; font-weight: bold; }
+        .nav-links { display: flex; flex-direction: column; gap: 15px; width: 100%; max-width: 300px; }
+        .nav-btn {
+            background: #00d4ff; color: #000; padding: 16px; border-radius: 12px;
+            text-decoration: none; font-weight: 800; transition: 0.3s; text-align: center;
+        }
+        .nav-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(0, 212, 255, 0.4); }
+
+        /* --- SECTIONS --- */
+        section { padding: 80px 20px; min-height: 100vh; }
+        .container { max-width: 700px; margin: auto; }
+        h2 { font-size: 2.2rem; border-left: 5px solid #00d4ff; padding-left: 15px; margin-bottom: 30px; }
+        .card { background: #111; padding: 25px; border-radius: 20px; border: 1px solid #222; margin-bottom: 20px; }
+
+        /* --- GALAXY PASS GENERATOR --- */
+        .gen-box { text-align: center; background: #080808; padding: 30px; border-radius: 24px; border: 2px solid #00d4ff33; }
+        .pass-display-container { background: #000; border-radius: 12px; padding: 20px; margin-bottom: 15px; border: 1px solid #333; }
+        #passResult { 
+            font-family: monospace; font-size: 1.8rem; color: #00d4ff; 
+            margin-bottom: 15px; word-break: break-all; min-height: 40px;
+        }
+        .action-row { display: flex; gap: 10px; justify-content: center; margin-bottom: 10px; }
+        .action-btn { background: #222; color: #fff; border: 1px solid #444; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; }
+        
+        .strength-meter { height: 6px; background: #111; border-radius: 3px; margin: 15px 0; overflow: hidden; }
+        #strength-bar { height: 100%; width: 0%; transition: 0.4s; }
+
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; text-align: left; margin: 20px 0; background: #111; padding: 15px; border-radius: 12px; }
+        .gen-btn { width: 100%; background: #00d4ff; border: none; padding: 18px; border-radius: 12px; font-weight: 900; cursor: pointer; color: #000; letter-spacing: 1px; }
+
+        /* --- GAME STYLES --- */
+        #game-box { width: 100%; height: 500px; position: relative; border-radius: 20px; overflow: hidden; border: 2px solid #333; }
+        #game-ui { position: absolute; top: 15px; left: 15px; z-index: 10; pointer-events: none; }
+        #dashboard { position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; width: 80%; z-index: 10; }
+        .gauge { background: rgba(0,0,0,0.7); padding: 8px; border-radius: 10px; flex: 1; text-align: center; border: 1px solid #444; font-size: 0.8rem; }
+        #nitro-fill { height: 6px; background: #00d4ff; width: 100%; border-radius: 3px; }
+        #m-ctrl { position: absolute; bottom: 80px; width: 100%; display: none; justify-content: space-between; padding: 0 20px; z-index: 20; }
+        .c-btn { width: 60px; height: 60px; background: rgba(255,255,255,0.1); border: 1px solid #555; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: bold; color: #fff; }
+        .modal { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #111; padding: 30px; border-radius: 20px; border: 2px solid #ff4444; text-align: center; z-index: 100; display: none; }
+        
+        .back-home { display: block; text-align: center; margin-top: 40px; color: #00d4ff; text-decoration: none; font-weight: bold; }
+
+        @media (max-width: 600px) { h1 { font-size: 2.5rem; } #m-ctrl { display: flex; } .options-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <div class="hero" id="home">
+        <h1>REYANSH VERMA</h1>
+        <p class="subtitle">Class 4-A | Developer | Gamer</p>
+        <div class="nav-links">
+            <a href="#about" class="nav-btn">👤 ABOUT ME</a>
+            <a href="#passgen" class="nav-btn" style="background: #fff;">🔑 GALAXY PASS</a>
+            <a href="#game" class="nav-btn">🏎️ NITRO RACER PRO</a>
+        </div>
+    </div>
+
+    <section id="about" class="reveal">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="card">
+                <p>🏫 <b>School:</b> M.N. Jha DAV Public School</p>
+                <p>📍 <b>Location:</b> Jhanjharpur</p>
+                <p>📚 <b>Grade:</b> Class 4, Section A</p>
+            </div>
+            <div class="card">
+                <h3>Family</h3>
+                <p><b>Father:</b> Rakesh Kumar Verma</p>
+                <p><b>Mother:</b> Lipi Kumari</p>
+                <p><b>Sister:</b> Tanvika</p>
+            </div>
+            <a href="#home" class="back-home">↑ Back to Top</a>
+        </div>
+    </section>
+
+    <section id="passgen" class="reveal" style="background: #050505;">
+        <div class="container">
+            <h2 style="color: #00d4ff;">GALAXY PASS</h2>
+            <div class="gen-box">
+                <div class="pass-display-container">
+                    <div id="passResult">••••••••</div>
+                    <div class="action-row">
+                        <button class="action-btn" onclick="copyPass()">📋 Copy</button>
+                        <button class="action-btn" onclick="sharePass()">📤 Share</button>
+                    </div>
+                </div>
+
+                <div class="strength-meter">
+                    <div id="strength-bar"></div>
+                </div>
+
+                <div class="options-grid">
+                    <div>
+                        <label>Length: </label>
+                        <input type="number" id="pLength" value="12" min="6" max="30" style="width:50px; background:#000; color:#fff; border:1px solid #444;">
+                    </div>
+                    <div>
+                        <label><input type="checkbox" id="pSymbols" checked> Symbols</label>
+                    </div>
+                    <div>
+                        <label><input type="checkbox" id="pNumbers" checked> Numbers</label>
+                    </div>
+                </div>
+
+                <button class="gen-btn" onclick="generatePass()">GENERATE NEW</button>
+            </div>
+            <a href="#home" class="back-home">↑ Back to Top</a>
+        </div>
+    </section>
+
+    <section id="game" class="reveal">
+        <div class="container" style="max-width: 850px;">
+            <h2>Nitro Racer: Green Coast</h2>
+            <div id="game-box">
+                <div id="game-ui">
+                    <div id="dist">0m</div>
+                    <div id="lvl" style="color:#f1c40f; font-size: 0.7rem;">LEVEL 1</div>
+                </div>
+                
+                <div id="m-ctrl">
+                    <div class="c-btn" id="btn-nitro">NITRO</div>
+                    <div class="c-btn" id="btn-gas">GAS</div>
+                </div>
+
+                <div style="position:absolute; width:100%; height:100%; display:flex; z-index:5;">
+                    <div id="btn-left" style="width:50%;"></div>
+                    <div id="btn-right" style="width:50%;"></div>
+                </div>
+
+                <div id="dashboard">
+                    <div class="gauge"><span id="spd">0</span> KM/H</div>
+                    <div class="gauge">NITRO <div style="background:#222; border-radius:3px; height:6px; margin-top:4px;"><div id="nitro-fill"></div></div></div>
+                </div>
+
+                <div id="crash" class="modal">
+                    <h2 style="color:#ff4444;">WRECKED!</h2>
+                    <p id="f-dist">0m</p>
+                    <button onclick="location.reload()" style="padding:10px 20px; background:#ff4444; color:#fff; border:none; border-radius:20px; cursor:pointer;">RESTART</button>
+                </div>
+                <div id="game-canvas"></div>
+            </div>
+            <a href="#home" class="back-home">↑ Back to Top</a>
+        </div>
+    </section>
+
+    <script type="importmap"> { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } } </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+
+        // --- PASSWORD GEN LOGIC ---
+        window.generatePass = function() {
+            const length = document.getElementById('pLength').value;
+            const useSymbols = document.getElementById('pSymbols').checked;
+            const useNumbers = document.getElementById('pNumbers').checked;
+            
+            let charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            if (useNumbers) charset += "0123456789";
+            if (useSymbols) charset += "!@#$%^&*()_+";
+
+            let retVal = "";
+            for (let i = 0; i < length; ++i) {
+                retVal += charset.charAt(Math.floor(Math.random() * charset.length));
+            }
+            
+            const display = document.getElementById('passResult');
+            display.innerText = retVal;
+            updateStrength(retVal);
+        }
+
+        window.copyPass = function() {
+            const text = document.getElementById('passResult').innerText;
+            if(text.includes('•')) return;
+            navigator.clipboard.writeText(text);
+            alert("Password Copied to Galaxy Clipboard!");
+        }
+
+        window.sharePass = function() {
+            const text = document.getElementById('passResult').innerText;
+            if(text.includes('•')) return;
+            if (navigator.share) {
+                navigator.share({ title: 'Galaxy Pass', text: text });
+            } else {
+                alert("Share not supported on this browser.");
+            }
+        }
+
+        function updateStrength(p) {
+            const bar = document.getElementById('strength-bar');
+            let s = 0;
+            if (p.length > 8) s++;
+            if (/[0-9]/.test(p)) s++;
+            if (/[^A-Za-z0-9]/.test(p)) s++;
+            if (/[A-Z]/.test(p)) s++;
+
+            const colors = ['#ff4444', '#ffbb33', '#00C851', '#00d4ff'];
+            const widths = ['25%', '50%', '75%', '100%'];
+            bar.style.width = widths[s-1] || '10%';
+            bar.style.backgroundColor = colors[s-1] || '#ff4444';
+        }
+
+        // --- GAME LOGIC ---
+        let scene, camera, renderer, player, roadGroup;
+        let traffic = [], environment = [], speed = 0, distance = 0, nitro = 100, active = true;
+        const keys = { w: false, a: false, d: false, space: false };
+
+        function initGame() {
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0xa3d5ff);
+            scene.fog = new THREE.Fog(0xa3d5ff, 50, 500);
+
+            const box = document.getElementById('game-box');
+            camera = new THREE.PerspectiveCamera(60, box.clientWidth / box.clientHeight, 0.1, 1000);
+            camera.position.set(0, 5, 12);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(box.clientWidth, box.clientHeight);
+            document.getElementById('game-canvas').appendChild(renderer.domElement);
+
+            const light = new THREE.DirectionalLight(0xffffff, 1.8);
+            light.position.set(10, 20, 10);
+            scene.add(light, new THREE.AmbientLight(0xffffff, 0.7));
+
+            roadGroup = new THREE.Group();
+            scene.add(roadGroup);
+
+            const grass = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), new THREE.MeshStandardMaterial({color: 0x1a4d1a}));
+            grass.rotation.x = -Math.PI/2; grass.position.y = -0.1;
+            roadGroup.add(grass);
+
+            const roadPlane = new THREE.Mesh(new THREE.PlaneGeometry(30, 20000), new THREE.MeshStandardMaterial({color: 0x222222}));
+            roadPlane.rotation.x = -Math.PI/2; roadPlane.position.y = 0;
+            roadGroup.add(roadPlane);
+
+            player = createCar(0x00d4ff);
+            scene.add(player);
+
+            window.onkeydown = (e) => { 
+                if(e.code==='KeyW') keys.w=true; if(e.code==='KeyA') keys.a=true; 
+                if(e.code==='KeyD') keys.d=true; if(e.code==='Space') keys.space=true; 
+            };
+            window.onkeyup = (e) => { 
+                if(e.code==='KeyW') keys.w=false; if(e.code==='KeyA') keys.a=false; 
+                if(e.code==='KeyD') keys.d=false; if(e.code==='Space') keys.space=false; 
+            };
+
+            const b_down = (id, k, v) => document.getElementById(id).addEventListener('touchstart', (e)=>{e.preventDefault(); keys[k]=v;});
+            const b_up = (id, k, v) => document.getElementById(id).addEventListener('touchend', (e)=>{e.preventDefault(); keys[k]=v;});
+            b_down('btn-gas','w',true); b_up('btn-gas','w',false);
+            b_down('btn-nitro','space',true); b_up('btn-nitro','space',false);
+            b_down('btn-left','a',true); b_up('btn-left','a',false);
+            b_down('btn-right','d',true); b_up('btn-right','d',false);
+
+            gameLoop();
+            setInterval(spawnNPC, 1200);
+            setInterval(spawnTree, 300);
+        }
+
+        function createCar(color) {
+            const car = new THREE.Group();
+            const body = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.6, 4.5), new THREE.MeshStandardMaterial({color, metalness:0.7}));
+            body.position.y = 0.6; car.add(body);
+            const glass = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.5, 1.8), new THREE.MeshStandardMaterial({color: 0x111111}));
+            glass.position.set(0, 1.1, -0.2); car.add(glass);
+            const wG = new THREE.CylinderGeometry(0.4, 0.4, 0.4, 12);
+            const wM = new THREE.MeshStandardMaterial({color: 0x111111});
+            [[-1.1, 0.4, 1.5], [1.1, 0.4, 1.5], [-1.1, 0.4, -1.5], [1.1, 0.4, -1.5]].forEach(p => {
+                const w = new THREE.Mesh(wG, wM); w.rotation.z = Math.PI/2; w.position.set(...p); car.add(w);
+            });
+            return car;
+        }
+
+        function spawnTree() {
+            if(!active) return;
+            const tree = new THREE.Group();
+            const trunk = new THREE.Mesh(new THREE.BoxGeometry(0.5, 3, 0.5), new THREE.MeshStandardMaterial({color: 0x4d2600})); trunk.position.y = 1.5;
+            const leaves = new THREE.Mesh(new THREE.ConeGeometry(2, 5, 8), new THREE.MeshStandardMaterial({color: 0x0d3b0d})); leaves.position.y = 4;
+            tree.add(trunk, leaves);
+            tree.position.set(Math.random() > 0.5 ? 22 : -22, 0, -600);
+            roadGroup.add(tree); environment.push(tree);
+        }
+
+        function spawnNPC() {
+            if(!active) return;
+            const npc = createCar(Math.random() * 0xffffff);
+            npc.position.set((Math.floor(Math.random() * 3) - 1) * 9, 0, -700);
+            roadGroup.add(npc); traffic.push(npc);
+        }
+
+        function gameLoop() {
+            requestAnimationFrame(gameLoop);
+            if(active) {
+                let target = keys.space && nitro > 0 ? 320 : (keys.w ? 210 : 0);
+                if(keys.space && nitro > 0) nitro -= 0.6; else if(nitro < 100) nitro += 0.2;
+                speed += (target - speed) * 0.1;
+                distance += speed / 60;
+                document.getElementById('spd').innerText = Math.floor(speed);
+                document.getElementById('dist').innerText = Math.floor(distance) + "m";
+                document.getElementById('nitro-fill').style.width = nitro + "%";
+                if(keys.a && player.position.x > -12) player.position.x -= 0.45;
+                if(keys.d && player.position.x < 12) player.position.x += 0.45;
+                [...traffic, ...environment].forEach((obj) => {
+                    obj.position.z += speed/60;
+                    if(obj.position.z > 20) {
+                        roadGroup.remove(obj);
+                        if(obj.children.length > 2) traffic.splice(traffic.indexOf(obj), 1);
+                        else environment.splice(environment.indexOf(obj), 1);
+                    }
+                    if(obj.children.length > 2 && player.position.distanceTo(obj.position) < 3.2) {
+                        active = false;
+                        document.getElementById('crash').style.display = 'block';
+                        document.getElementById('f-dist').innerText = Math.floor(distance) + "m";
+                    }
+                });
+            }
+            renderer.render(scene, camera);
+        }
+
+        window.addEventListener("scroll", () => {
+            document.querySelectorAll(".reveal").forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 150) el.classList.add("active");
+            });
+        });
+
+        initGame();
+    </script>
+</body>
+</html>
